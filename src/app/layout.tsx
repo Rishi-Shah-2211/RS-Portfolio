@@ -1,70 +1,55 @@
-import type { Metadata } from "next";
-import { Instrument_Serif, Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Libre_Franklin, Newsreader } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/smooth-scroll";
-import Cursor from "@/components/cursor";
 import Nav from "@/components/nav";
-import CommandPalette from "@/components/command-palette";
-import Preloader from "@/components/preloader";
-import JellyHover from "@/components/jelly-hover";
-import FluidTrail from "@/components/fluid-trail";
+import Footer from "@/components/footer";
+import { SITE } from "@/lib/site";
 
-const display = Instrument_Serif({
-  variable: "--font-display-loaded",
+const newsreader = Newsreader({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
-const geist = Geist({
-  variable: "--font-geist",
+const franklin = Libre_Franklin({
   subsets: ["latin"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  variable: "--font-franklin",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfolio-rhs.vercel.app"),
-  title: "Rishi Shah — Software Engineer",
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: `${SITE.name}, software engineer`,
+    template: `%s – ${SITE.name}`,
+  },
   description:
-    "Full-stack engineer building cinematic, data-grounded products — founder analytics, in-browser ML, LLM copilots, and cross-platform tooling. Next.js, TypeScript, ML. Based in Canada.",
+    "Rishi Shah designs, builds and ships data-heavy software end to end. Seven products in production and a four-app exam suite running on one engine.",
   openGraph: {
     type: "website",
-    siteName: "Rishi Shah",
-    locale: "en_IN",
+    siteName: SITE.name,
+    locale: "en_CA",
   },
   twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export const viewport: Viewport = {
+  themeColor: "#f5f2ed",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${display.variable} ${geist.variable} ${geistMono.variable}`}
-      style={{
-        // wire the Tailwind theme tokens to the loaded Google fonts
-        ["--font-display" as string]: `var(--font-display-loaded), "EB Garamond", ui-serif, Georgia, serif`,
-        ["--font-sans" as string]: `var(--font-geist), system-ui, sans-serif`,
-        ["--font-mono" as string]: `var(--font-geist-mono), ui-monospace, monospace`,
-      }}
-    >
-      <body className="custom-cursor-on">
-        <Preloader />
-        <Cursor />
-        <JellyHover />
-        <FluidTrail />
-        <CommandPalette />
+    <html lang="en" className={`${newsreader.variable} ${franklin.variable}`}>
+      <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <SmoothScroll>
           <Nav />
           {children}
+          <Footer />
         </SmoothScroll>
       </body>
     </html>

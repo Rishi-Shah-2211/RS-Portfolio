@@ -1,163 +1,118 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
-import { PREP_APPS, type PrepApp } from "@/lib/test-prep";
-import VelocitySkew from "@/components/velocity-skew";
-import SectionLabel from "@/components/section-label";
+import { useEffect, useRef, useState } from "react";
+import ExtLink from "@/components/ext-link";
+import { KANAN, PREP_APPS, type PrepApp } from "@/lib/test-prep";
+import { domainOf } from "@/lib/site";
 
 /**
- * Test-Prep Suite — pinned horizontal gallery. The section pins to the
- * viewport while vertical scroll drives the row of exam cards sideways,
- * with a giant ghost wordmark drifting at half speed behind them.
+ * Kanan Test Labs chapter on /work. On wider screens the four exams pin and
+ * travel sideways as the reader scrolls down; on phones, and for readers who
+ * ask for reduced motion, they stack as a plain list.
  */
 export default function TestPrep() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end end"],
-  });
-  const x = useTransform(scrollYProgress, [0.08, 0.95], ["0%", "-62%"]);
-  const ghostX = useTransform(scrollYProgress, [0, 1], ["6%", "-28%"]);
-  const barW = useTransform(scrollYProgress, [0.08, 0.95], ["0%", "100%"]);
-
   return (
-    <section id="test-prep" ref={ref} className="relative h-[420svh]">
-      <div className="sticky top-0 flex h-[100svh] w-full flex-col justify-center overflow-hidden">
-        <div className="paper-grain pointer-events-none absolute inset-0" aria-hidden />
-
-        {/* ghost wordmark */}
-        <motion.span
-          style={{ x: ghostX }}
-          aria-hidden
-          className="pointer-events-none absolute top-[6%] left-0 select-none whitespace-nowrap font-display text-[clamp(7rem,22vw,19rem)] font-light italic leading-none tracking-[-0.05em] text-ink/[0.05] will-change-transform"
-        >
-          Kanan Test Labs — IELTS · GRE · SAT
-        </motion.span>
-
-        {/* header */}
-        <div className="relative z-10 mx-auto w-full max-w-[1400px] px-6 md:px-10">
-          <SectionLabel>Kanan Test Labs</SectionLabel>
-          <VelocitySkew>
-            <h2 className="mt-5 max-w-4xl font-display text-[clamp(2rem,5vw,4.25rem)] font-light leading-[0.98] tracking-[-0.04em] text-ink">
-              One exam engine,{" "}
-              <span className="italic text-terracotta">four standardized tests.</span>
-            </h2>
-          </VelocitySkew>
+    <section
+      id={KANAN.id}
+      aria-labelledby="kanan-name"
+      className="scroll-mt-28 border-t border-rule"
+    >
+      <div className="mx-auto grid max-w-[1240px] gap-6 px-5 pb-12 pt-20 sm:px-8 md:grid-cols-12 md:gap-10 md:pb-16 md:pt-28">
+        <div className="md:col-span-5">
+          <p className="label">Four live apps</p>
+          <h2 id="kanan-name" className="mt-3 font-display text-display-2 text-ink">
+            {KANAN.name}
+          </h2>
         </div>
-
-        {/* horizontal track */}
-        <motion.div
-          style={{ x }}
-          className="relative z-10 mt-10 flex w-max gap-5 pl-6 pr-[20vw] md:mt-14 md:gap-8 md:pl-10 will-change-transform"
-        >
-          {PREP_APPS.map((app) => (
-            <PrepCard key={app.index} app={app} />
-          ))}
-          {/* trailing note card */}
-          <div className="flex w-[68vw] shrink-0 items-center justify-center sm:w-[44vw] md:w-[26vw]">
-            <p className="max-w-[280px] text-sm leading-[1.8] text-ink-soft">
-              A family of computer-delivered exam simulators built for Kanan
-              Test Labs — shared timing, scoring, and review infrastructure
-              underneath; each exam&rsquo;s real interface faithfully
-              recreated on top.
-            </p>
-          </div>
-        </motion.div>
-
-        {/* progress bar */}
-        <div className="relative z-10 mx-auto mt-10 w-full max-w-[1400px] px-6 md:mt-14 md:px-10">
-          <div className="h-px w-full bg-ink/10">
-            <motion.div style={{ width: barW }} className="h-px bg-terracotta" />
-          </div>
-          <div className="mt-3 flex justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-ink-mute">
-            <span>Keep scrolling</span>
-            <span>Four exams · all live</span>
-          </div>
-        </div>
+        <p className="font-display text-read text-ink-2 md:col-span-7 md:self-end">{KANAN.intro}</p>
       </div>
+
+      <Track />
+
+      <ul className="mx-auto grid max-w-[1240px] gap-x-10 gap-y-14 px-5 pb-20 sm:grid-cols-2 sm:px-8 motion-safe:sm:hidden">
+        {PREP_APPS.map((app) => (
+          <li key={app.slug}>
+            <Card app={app} sizes="(min-width: 640px) 45vw, 100vw" />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
 
-function PrepCard({ app }: { app: PrepApp }) {
-  const live = app.status === "live";
+function Track() {
+  const ref = useRef<HTMLDivElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
+  const strip = useRef<HTMLOListElement>(null);
+  const [distance, setDistance] = useState(0);
 
-  const inner = (
-    <div className="group relative flex h-[52svh] w-[78vw] shrink-0 flex-col justify-between overflow-hidden rounded-md border border-ink/10 bg-paper p-7 transition-colors duration-500 hover:border-ink/25 sm:w-[58vw] md:h-[56svh] md:w-[38vw] md:p-9">
+  useEffect(() => {
+    const measure = () => {
+      if (!strip.current || !viewport.current) return;
+      setDistance(Math.max(0, strip.current.scrollWidth - viewport.current.clientWidth));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (strip.current) ro.observe(strip.current);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const x = useTransform(scrollYProgress, [0.04, 0.96], [0, -distance]);
+
+  return (
+    <div ref={ref} className="relative hidden h-[280svh] motion-safe:sm:block">
       <div
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100"
-        style={{
-          background: `radial-gradient(110% 80% at 80% 0%, ${app.accent}1f 0%, transparent 60%)`,
-        }}
-      />
-      <div className="relative flex items-start justify-between">
-        <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-ink-mute">
-          {app.index}
-        </span>
-        <span
-          className={`flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] ${
-            live
-              ? "border-ink/10 bg-cream-dim/80 text-ink"
-              : "border-ink/10 bg-cream-dim/40 text-ink-mute"
-          }`}
+        ref={viewport}
+        className="sticky top-24 flex h-[calc(100svh-6rem)] items-center overflow-hidden lg:top-28 lg:h-[calc(100svh-7rem)]"
+      >
+        <motion.ol
+          ref={strip}
+          style={{ x }}
+          className="flex w-max gap-8 [--gutter:2rem] pl-[max(var(--gutter),calc((100%_-_1240px)/2_+_var(--gutter)))] pr-[max(var(--gutter),calc((100%_-_1240px)/2_+_var(--gutter)))] lg:gap-12"
         >
-          <span
-            className={`h-1.5 w-1.5 rounded-full ${live ? "animate-pulse" : ""}`}
-            style={{ background: live ? app.accent : "#968e80" }}
-          />
-          {live ? "Live" : "In development"}
-        </span>
-      </div>
-
-      <div className="relative">
-        <h3 className="font-display text-[clamp(3rem,9vw,6.5rem)] font-light leading-none tracking-[-0.04em] text-ink">
-          {app.exam}
-        </h3>
-        {app.variant && (
-          <p
-            className="mt-2 font-display text-lg italic leading-snug md:text-2xl"
-            style={{ color: app.accent }}
-          >
-            {app.variant}
-          </p>
-        )}
-        <p className="mt-4 line-clamp-4 max-w-md text-[13px] leading-[1.7] text-ink-soft md:text-sm">
-          {app.description}
-        </p>
-      </div>
-
-      <div className="relative flex items-end justify-between gap-3">
-        <div className="flex flex-wrap gap-1.5">
-          {app.modules.map((m) => (
-            <span
-              key={m}
-              className="rounded-full border border-ink/15 bg-cream px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-ink-soft md:text-[10px]"
-            >
-              {m}
-            </span>
+          {PREP_APPS.map((app) => (
+            <li key={app.slug} className="w-[62vw] shrink-0 lg:w-[min(40vw,600px)]">
+              <Card app={app} sizes="(min-width: 1024px) 40vw, 62vw" />
+            </li>
           ))}
-        </div>
-        {live && (
-          <span className="inline-flex shrink-0 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ink transition-transform duration-500 group-hover:translate-x-1">
-            Visit ↗
-          </span>
-        )}
+        </motion.ol>
       </div>
     </div>
   );
+}
 
-  return live && app.url ? (
-    <a
-      href={app.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-cursor="visit"
-      className="block shrink-0"
-    >
-      {inner}
-    </a>
-  ) : (
-    <div className="block shrink-0">{inner}</div>
+function Card({ app, sizes }: { app: PrepApp; sizes: string }) {
+  const title = app.variant ? `${app.exam} ${app.variant}` : app.exam;
+  return (
+    <article>
+      <div className="relative aspect-[16/10] overflow-hidden bg-paper-2">
+        <Image
+          src={app.image}
+          alt={`${title} practice portal, start screen`}
+          fill
+          sizes={sizes}
+          className="object-cover object-top"
+        />
+        <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_0_1px_rgb(22_18_20/0.12)]" />
+      </div>
+      <h3 className="mt-5 font-display text-display-3 text-ink">
+        {app.exam}
+        {app.variant && <span className="text-ink-2"> {app.variant}</span>}
+      </h3>
+      <p className="mt-3 max-w-[36rem] text-[0.9375rem] leading-relaxed text-ink-2">{app.description}</p>
+      <p className="label mt-3">{app.modules.join(" · ")}</p>
+      <p className="mt-1 text-[0.9375rem]">
+        <ExtLink href={app.url} className="link inline-flex min-h-11 items-center">
+          {domainOf(app.url)}
+        </ExtLink>
+      </p>
+    </article>
   );
 }

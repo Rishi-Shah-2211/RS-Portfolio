@@ -5,20 +5,20 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { LenisRef } from "lenis/react";
 
 /**
- * SmoothScroll — Lenis-smoothed wheel scrolling on desktop. On touch /
- * coarse-pointer devices we skip Lenis entirely and let the phone's own
- * native momentum scrolling take over: it is GPU-driven and buttery, and
- * dropping the extra JS rAF loop removes the main-thread cost that made
- * mobile scrolling feel laggy. No visual effect changes — only the scroll
- * driver differs.
+ * Lenis-smoothed wheel scrolling on desktop. Touch devices keep their own
+ * native momentum scrolling, and anyone who asks for reduced motion gets
+ * plain native scrolling too.
  */
 export default function SmoothScroll({ children }: { children: ReactNode }) {
   const lenisRef = useRef<LenisRef>(null);
-  const [touch, setTouch] = useState(false);
+  const [native, setNative] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setTouch(window.matchMedia("(hover: none), (pointer: coarse)").matches);
+    setNative(
+      window.matchMedia("(hover: none), (pointer: coarse), (prefers-reduced-motion: reduce)")
+        .matches,
+    );
     setMounted(true);
   }, []);
 
@@ -32,10 +32,9 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       lenis.scrollTo(window.scrollY, { immediate: true, force: true });
     });
     return () => window.cancelAnimationFrame(id);
-  }, [touch, mounted]);
+  }, [native, mounted]);
 
-  // touch devices: pure native scroll
-  if (mounted && touch) return <>{children}</>;
+  if (mounted && native) return <>{children}</>;
 
   return (
     <ReactLenis

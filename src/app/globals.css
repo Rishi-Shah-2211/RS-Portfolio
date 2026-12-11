@@ -1,159 +1,173 @@
 @import "tailwindcss";
 
+/*
+ * Editorial system: paper, ink and one plum accent.
+ * Newsreader carries headings and reading text; Libre Franklin carries the
+ * interface (navigation, labels, captions, links). Nothing else.
+ * Every text colour passes WCAG AA on both paper tones.
+ */
 @theme {
-  /* Plum Noir — soft greige paper, deep ink text, rich plum/burgundy
-     primary accent with an antique-gold secondary. Fashion-editorial,
-     bold yet elegant. */
-  --color-cream: #f3f0ee;       /* soft greige — main base */
-  --color-cream-dim: #e7e1dd;   /* deeper greige — alt surfaces */
-  --color-paper: #faf8f6;       /* lifted warm white — card bg */
-  --color-ink: #161214;         /* deep ink — primary text */
-  --color-ink-soft: #585056;    /* warm graphite secondary text */
-  --color-ink-mute: #978f95;    /* mauve-grey tertiary text */
-  --color-terracotta: #6e2746;     /* plum / burgundy — primary accent */
-  --color-terracotta-deep: #4e1a31;
-  --color-brass: #ad8754;          /* antique gold — secondary */
-  --color-sage: #6d6675;           /* muted slate-plum */
-  --color-peach: #d8bccb;          /* pale rose (accent on dark) */
-  --color-lavender: #8a6f86;       /* mauve */
+  --color-paper: #f5f2ed;
+  --color-paper-2: #ece7e0;
+  --color-ink: #161214;
+  --color-ink-2: #4a4247; /* 8.7:1 on paper */
+  --color-ink-3: #675f65; /* 5.5:1 on paper, 5.0:1 on paper-2 */
+  --color-rule: rgb(22 18 20 / 0.14);
+  --color-rule-strong: rgb(22 18 20 / 0.34);
+  --color-accent: #6e2746; /* plum, 9.2:1 on paper */
+  --color-accent-2: #4e1a31;
 
-  --font-display: "Instrument Serif", "EB Garamond", ui-serif, Georgia, serif;
-  --font-sans: "Geist", system-ui, -apple-system, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --text-display-1: clamp(2.75rem, 1.55rem + 4.5vw, 5.75rem);
+  --text-display-1--line-height: 1.02;
+  --text-display-1--letter-spacing: -0.022em;
+  --text-display-2: clamp(2.125rem, 1.55rem + 2.3vw, 3.5rem);
+  --text-display-2--line-height: 1.06;
+  --text-display-2--letter-spacing: -0.018em;
+  --text-display-3: clamp(1.625rem, 1.35rem + 1vw, 2.25rem);
+  --text-display-3--line-height: 1.15;
+  --text-display-3--letter-spacing: -0.012em;
+  --text-lead: clamp(1.25rem, 1.1rem + 0.55vw, 1.625rem);
+  --text-lead--line-height: 1.42;
+  --text-read: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-read--line-height: 1.6;
 
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-editorial: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-
-html, body {
-  /* soft porcelain gradient — warm light falling from the top-left, a
-     whisper of sapphire cool in the lower corners */
-  background:
-    radial-gradient(120% 80% at 18% 0%, #fffefb 0%, transparent 55%),
-    radial-gradient(110% 70% at 85% 100%, rgba(110,39,70,0.06) 0%, transparent 60%),
-    radial-gradient(90% 60% at 0% 100%, rgba(173,135,84,0.05) 0%, transparent 55%),
-    linear-gradient(180deg, #fcfbf8 0%, #f8f6f0 55%, #f3f0e8 100%);
-  background-attachment: fixed;
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: "ss01", "ss02";
+@theme inline {
+  --font-display: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-franklin), "Helvetica Neue", Arial, sans-serif;
 }
 
-html {
-  position: relative;
-  scroll-behavior: auto;
-}
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-franklin), "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
 
-body {
-  overflow-x: hidden;
+  body {
+    min-height: 100svh;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
 }
 
 /* Lenis */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-stopped { overflow: hidden; }
-.lenis.lenis-scrolling iframe { pointer-events: none; }
-
-/* Hide native cursor when custom cursor is on (desktop only) */
-@media (hover: hover) and (pointer: fine) {
-  .custom-cursor-on, .custom-cursor-on * { cursor: none !important; }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
 }
 
-/* Selection */
-::selection {
-  background: var(--color-terracotta);
-  color: var(--color-cream);
+/* An underlined text link: the only button style on the site. */
+@utility link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  text-decoration-color: var(--color-rule-strong);
+  transition:
+    color 160ms ease,
+    text-decoration-color 160ms ease;
+
+  &:hover {
+    color: var(--color-accent);
+    text-decoration-color: currentColor;
+  }
 }
 
-/* Film grain overlay */
-.grain-overlay {
-  position: fixed;
-  inset: 0;
+/* Small interface label: sentence case, never tracked capitals. */
+@utility label {
+  font-family: var(--font-franklin), "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.84375rem;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--color-ink-3);
+}
+
+@utility skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
   z-index: 100;
-  pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  background-size: 200px 200px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+
+  &:focus {
+    top: 1rem;
+  }
 }
 
-/* Paper texture */
-.paper-grain {
-  background-image:
-    radial-gradient(circle at 1px 1px, rgba(22,19,15,0.05) 1px, transparent 0);
-  background-size: 24px 24px;
+/* Quiet arrival for the opening lines of a page. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-/* Display type tweaks — Instrument Serif: high contrast, modern editorial */
-.font-display {
-  font-family: var(--font-display);
-  letter-spacing: -0.025em;
-  font-weight: 400;
+@utility rise {
+  animation: rise 800ms var(--ease-editorial) both;
 }
 
-/* Magnetic / shimmer button */
-.shimmer {
-  position: relative;
-  overflow: hidden;
-}
-.shimmer::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
-  transform: translateX(-100%);
-  transition: transform 0.9s var(--ease-out-expo);
-}
-.shimmer:hover::after { transform: translateX(100%); }
-
-/* Marquee */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.marquee-track {
-  animation: marquee 40s linear infinite;
-  width: max-content;
+/*
+ * Blocks that ease in as they enter the viewport. Pure CSS: where scroll
+ * timelines are unsupported nothing is hidden, the block simply appears.
+ */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 32%;
+  }
 }
 
-/* Reveal mask */
-.mask-reveal {
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 1.2s var(--ease-out-expo);
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .reveal {
+    animation: none !important;
+  }
 }
-.mask-reveal.in {
-  clip-path: inset(0 0 0 0);
-}
-
-/* Iridescent border — plum/gold/mauve atelier mix */
-.iridescent {
-  position: relative;
-}
-.iridescent::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: conic-gradient(from 180deg, #6e2746, #ad8754, #d8bccb, #4e1a31, #6d6675, #6e2746);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.6;
-  pointer-events: none;
-}
-
-/* Hide scrollbar */
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { scrollbar-width: none; }
-
-/* Subtle floating */
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-.float-slow { animation: float 7s ease-in-out infinite; }

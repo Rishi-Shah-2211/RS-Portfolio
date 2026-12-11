@@ -1,56 +1,61 @@
 export type PrepApp = {
-  index: string;
+  slug: string;
   exam: string;
-  /** Short qualifier under the exam name, e.g. "Academic" */
+  /** qualifier shown after the exam name, e.g. "Academic" */
   variant?: string;
   description: string;
   modules: string[];
-  url?: string;
-  status: "live" | "in-development";
-  accent: string;
+  url: string;
+  image: string;
 };
+
+export const KANAN = {
+  id: "kanan-test-labs",
+  name: "Kanan Test Labs",
+  tagline: "Four exam simulators on one engine.",
+  summary:
+    "IELTS Academic, IELTS General Training, GRE and SAT practice apps built for Kanan Test Labs, sharing one exam engine.",
+  intro:
+    "A suite of computer-delivered practice exams for Kanan Test Labs. Timing, scoring, auto-save, resume after a closed browser, and checks for copy-paste and tab switches are shared by all four; each exam's own format is rebuilt on top.",
+} as const;
 
 export const PREP_APPS: PrepApp[] = [
   {
-    index: "01",
+    slug: "kanan-ielts-academic",
     exam: "IELTS",
     variant: "Academic",
     description:
-      "Full computer-delivered mock tests mirroring the real IELTS Academic interface — timed Reading, Listening, and Writing modules with band-score estimation and section-wise review after every attempt.",
-    modules: ["Reading", "Listening", "Writing", "Speaking"],
+      "Full mock tests that mirror the IELTS Academic interface: timed Listening, Reading and Writing, with band estimates and section-by-section review after every attempt.",
+    modules: ["Listening", "Reading", "Writing"],
     url: "https://kanan-ielts-academic.vercel.app",
-    status: "live",
-    accent: "#6e2746",
+    image: "/screens/kanan-ielts-academic.jpg",
   },
   {
-    index: "02",
+    slug: "kanan-ielts-general",
     exam: "IELTS",
     variant: "General Training",
     description:
-      "The same exam engine, retargeted at General Training — letter-writing tasks, everyday-context reading passages, and band descriptors tuned to the GT marking rubric.",
-    modules: ["Reading", "Listening", "Writing", "Speaking"],
+      "The same engine set up for General Training: letter-writing tasks, everyday reading passages and band descriptors tuned to the General Training rubric.",
+    modules: ["Listening", "Reading", "Writing"],
     url: "https://kanan-ielts-general.vercel.app",
-    status: "live",
-    accent: "#ad8754",
+    image: "/screens/kanan-ielts-general.jpg",
   },
   {
-    index: "03",
+    slug: "kanan-gre",
     exam: "GRE",
     description:
-      "Section-adaptive practice built around the shorter GRE format — Verbal Reasoning and Quantitative Reasoning sets, Analytical Writing prompts, and a 130–170 scaled-score estimate per section.",
-    modules: ["Verbal", "Quant", "Analytical Writing"],
+      "The shorter GRE format in full: 54 Verbal and Quant questions and an Analytical Writing task, 118 minutes in all, with a scaled estimate from 130 to 170 for each section.",
+    modules: ["Analytical Writing", "Verbal", "Quant"],
     url: "https://kanan-gre.vercel.app",
-    status: "live",
-    accent: "#6d6675",
+    image: "/screens/kanan-gre.jpg",
   },
   {
-    index: "04",
+    slug: "kanan-sat",
     exam: "SAT",
     description:
-      "Full-length Digital-SAT practice — two Reading & Writing modules and two Math modules running the real two-stage adaptive flow, on the same shared exam engine powering the rest of the suite.",
-    modules: ["Reading & Writing", "Math"],
+      "Full-length Digital SAT practice: 98 questions across two Reading and Writing modules and two Math modules, 134 minutes, running the two-stage adaptive flow.",
+    modules: ["Reading and Writing", "Math"],
     url: "https://kanan-sat.vercel.app",
-    status: "live",
-    accent: "#d8bccb",
+    image: "/screens/kanan-sat.jpg",
   },
 ];
