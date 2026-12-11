@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { SITE } from "@/lib/site";
 
 /**
  * Colour tokens for the next/og share cards and icons, which are drawn
@@ -45,9 +46,20 @@ export async function loadFonts(
   });
 }
 
-/** A JPEG from /public as a data URL, with its pixel size. */
+/**
+ * A JPEG from /public as a data URL, with its pixel size. Read from disk when
+ * the card is drawn at build time; a card drawn on request runs where /public
+ * is not on disk, so it fetches the file from the live site instead.
+ */
 export async function publicJpeg(path: string) {
-  const buf = await readFile(join(process.cwd(), "public", path));
+  let buf: Buffer;
+  try {
+    buf = await readFile(join(process.cwd(), "public", path));
+  } catch {
+    const res = await fetch(new URL(path, SITE.url));
+    if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
+    buf = Buffer.from(await res.arrayBuffer());
+  }
   return { src: `data:image/jpeg;base64,${buf.toString("base64")}`, ...jpegSize(buf) };
 }
 
