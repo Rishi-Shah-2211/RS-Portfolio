@@ -81,11 +81,12 @@ export default function AboutPage() {
           Co-author. Presented at the {PUBLICATION.conference}, {PUBLICATION.host}. Published by{" "}
           {PUBLICATION.publisher}, pages {PUBLICATION.pages}.
         </p>
+        <p className="mt-1 break-all text-[0.9375rem] text-ink-3">DOI {PUBLICATION.doi}</p>
         <ExtLink
           href={`https://doi.org/${PUBLICATION.doi}`}
-          className="link mt-2 inline-flex min-h-11 items-center text-[0.9375rem]"
+          className="link mt-1 inline-flex min-h-11 items-center text-[0.9375rem]"
         >
-          doi.org/{PUBLICATION.doi}
+          Read the paper on SpringerLink
         </ExtLink>
       </Row>
 

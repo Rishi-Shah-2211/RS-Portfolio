@@ -12,7 +12,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <ul className="grid grid-cols-2 gap-x-8 gap-y-1 text-[0.9375rem] sm:grid-cols-4 md:col-span-6 md:grid-cols-2 md:justify-items-end lg:grid-cols-4">
+        <ul className="flex flex-wrap gap-x-8 text-[0.9375rem] md:col-span-6 md:justify-end md:self-start">
           <li>
             <a href={`mailto:${SITE.email}`} className="link inline-flex min-h-11 items-center">
               Email
@@ -35,10 +35,9 @@ export default function Footer() {
           </li>
         </ul>
 
-        <div className="flex flex-col gap-2 border-t border-rule pt-6 text-[0.8125rem] text-ink-3 sm:flex-row sm:justify-between md:col-span-12">
-          <p>© {new Date().getFullYear()} {SITE.name}</p>
-          <p>Set in Newsreader and Libre Franklin.</p>
-        </div>
+        <p className="border-t border-rule pt-6 text-[0.8125rem] text-ink-3 md:col-span-12">
+          © {new Date().getFullYear()} {SITE.name}
+        </p>
       </div>
     </footer>
   );

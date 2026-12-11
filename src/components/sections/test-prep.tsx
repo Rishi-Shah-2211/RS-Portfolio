@@ -70,7 +70,7 @@ function Track() {
     <div ref={ref} className="relative hidden h-[280svh] motion-safe:sm:block">
       <div
         ref={viewport}
-        className="sticky top-24 flex h-[calc(100svh-6rem)] items-center overflow-hidden lg:top-28 lg:h-[calc(100svh-7rem)]"
+        className="sticky top-[calc(var(--nav-h)+var(--rail-h))] flex h-[calc(100svh-var(--nav-h)-var(--rail-h))] items-center overflow-hidden"
       >
         <motion.ol
           ref={strip}
@@ -100,12 +100,9 @@ function Card({ app, sizes }: { app: PrepApp; sizes: string }) {
           sizes={sizes}
           className="object-cover object-top"
         />
-        <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_0_1px_rgb(22_18_20/0.12)]" />
+        <div className="frame-edge pointer-events-none absolute inset-0" />
       </div>
-      <h3 className="mt-5 font-display text-display-3 text-ink">
-        {app.exam}
-        {app.variant && <span className="text-ink-2"> {app.variant}</span>}
-      </h3>
+      <h3 className="mt-5 font-display text-display-3 text-ink">{title}</h3>
       <p className="mt-3 max-w-[36rem] text-[0.9375rem] leading-relaxed text-ink-2">{app.description}</p>
       <p className="label mt-3">{app.modules.join(" · ")}</p>
       <p className="mt-1 text-[0.9375rem]">

@@ -15,6 +15,8 @@ export type Frame = {
 export type Project = {
   slug: string;
   name: string;
+  /** shorter name for tight spaces such as the /work progress rail */
+  short?: string;
   tagline: string;
   /** one sentence, used in lists */
   summary: string;
@@ -223,11 +225,12 @@ export const PROJECTS: Project[] = [
       { src: "/screens/kusum-farm-2.jpg", alt: "The day at Kusum: the Bhojan scene on the sunrise-to-night rail", at: [50, 40], zoom: 1.15 },
       { src: "/screens/kusum-farm-3.jpg", alt: "The estate's spaces: the Heritage Lawn and the Bride and Groom Villas" },
     ],
-    more: [{ src: "/screens/kusum-farm-4.jpg", alt: "Kusum Farm gallery of the venue's grounds and décor" }],
+    more: [{ src: "/screens/kusum-farm-4.jpg", alt: "Kusum Farm gallery: the courtyards, the entrance and wedding décor" }],
   },
   {
     slug: "gurukrupa-jewellers",
     name: "Gurukrupa Jewellers",
+    short: "Gurukrupa",
     tagline: "A Petlad jewellery house, in ten collections.",
     summary:
       "A catalogue in three languages for a family jeweller in Petlad, open since 1978, with ten collections and WhatsApp enquiries.",

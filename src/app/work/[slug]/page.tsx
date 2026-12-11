@@ -55,7 +55,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           <p className="rise mt-5 max-w-[34ch] font-display text-lead text-ink-2 [animation-delay:90ms]">
             {p.tagline}
           </p>
-          <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-rule pt-6 md:mt-14 md:grid-cols-4">
+          <dl className="mt-10 grid grid-cols-[auto_minmax(0,1fr)] gap-x-10 gap-y-5 border-t border-rule pt-6 md:mt-14 md:grid-cols-4 md:gap-6">
             <div>
               <dt className="label">Year</dt>
               <dd className="mt-1.5 text-[0.9375rem] text-ink">{p.year}</dd>
@@ -64,11 +64,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
               <dt className="label">Role</dt>
               <dd className="mt-1.5 text-[0.9375rem] text-ink">{p.role}</dd>
             </div>
-            <div>
-              <dt className="label">Status</dt>
-              <dd className="mt-1.5 text-[0.9375rem] text-ink">Live</dd>
-            </div>
-            <div>
+            <div className="col-span-2">
               <dt className="label">Live site</dt>
               <dd className="mt-0.5 text-[0.9375rem]">
                 <ExtLink href={p.url} className="link inline-flex min-h-8 items-center">
@@ -97,6 +93,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           <figure key={f.src} className="reveal mx-auto max-w-[1240px] px-5 pb-16 sm:px-8 md:pb-24">
             <div className="relative aspect-[16/10] overflow-hidden bg-paper-2">
               <Image src={f.src} alt={f.alt} fill sizes="(min-width: 1240px) 1176px, 100vw" className="object-cover" />
+              <div className="frame-edge pointer-events-none absolute inset-0" />
             </div>
             <figcaption className="label mt-3">{f.alt}</figcaption>
           </figure>

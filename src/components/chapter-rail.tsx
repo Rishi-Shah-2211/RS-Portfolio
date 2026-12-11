@@ -4,7 +4,7 @@ import { motion, useMotionValue, useTransform, type MotionValue } from "motion/r
 import { useLenis } from "lenis/react";
 import { useEffect, useState } from "react";
 
-export type Chapter = { id: string; name: string };
+export type Chapter = { id: string; name: string; short?: string };
 
 /**
  * The running rail on /work: every project on the page, with a line that
@@ -64,7 +64,7 @@ export default function ChapterRail({ chapters }: { chapters: Chapter[] }) {
   return (
     <div
       inert={!visible}
-      className={`fixed inset-x-0 top-14 z-40 border-b border-rule bg-paper transition-[opacity,translate] duration-300 motion-reduce:transition-none md:top-16 ${
+      className={`fixed inset-x-0 top-[var(--nav-h)] z-40 border-b border-rule bg-paper transition-[opacity,translate] duration-300 motion-reduce:transition-none ${
         visible ? "opacity-100" : "pointer-events-none -translate-y-1 opacity-0"
       }`}
     >
@@ -83,7 +83,10 @@ export default function ChapterRail({ chapters }: { chapters: Chapter[] }) {
                   i === active ? "text-ink" : i < active ? "text-ink-2" : "text-ink-3"
                 }`}
               >
-                <span className="block truncate pb-2.5">{c.name}</span>
+                <span className="block truncate pb-2.5">
+                  {c.short ?? c.name}
+                  {c.short && <span className="sr-only">{c.name.slice(c.short.length)}</span>}
+                </span>
                 <Segment progress={progress} index={i} />
               </button>
             </li>

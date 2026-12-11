@@ -16,7 +16,8 @@ export default function Hero() {
         id="intro"
         className="rise mt-6 max-w-[19ch] font-display text-display-1 text-ink [animation-delay:90ms]"
       >
-        I design, build and ship data-heavy software, end to end.
+        I design, build and ship <span className="whitespace-nowrap">data-heavy</span> software,
+        end to end.
       </h1>
       <div className="rise mt-12 grid gap-6 border-t border-rule pt-8 [animation-delay:180ms] md:mt-16 md:grid-cols-12 md:gap-10">
         <p className="max-w-[38rem] font-display text-lead text-ink-2 md:col-span-7">

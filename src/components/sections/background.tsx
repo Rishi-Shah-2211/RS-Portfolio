@@ -42,7 +42,7 @@ export default function Background() {
                 href={`https://doi.org/${PUBLICATION.doi}`}
                 className="link mt-1 inline-flex min-h-11 items-center text-[0.9375rem]"
               >
-                doi.org/{PUBLICATION.doi}
+                Read the paper
               </ExtLink>
             </dd>
           </div>

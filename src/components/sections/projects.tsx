@@ -21,8 +21,7 @@ export default function Projects() {
           <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
             <Story
               frames={p.frames}
-              top={96}
-              topLg={112}
+              underRail
               priority={i === 0}
               sizes="(min-width: 1024px) 56vw, 100vw"
               steps={[

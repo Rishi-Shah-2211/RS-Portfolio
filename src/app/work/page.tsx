@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function WorkPage() {
-  const chapters: Chapter[] = PROJECTS.map((p) => ({ id: p.slug, name: p.name }));
+  const chapters: Chapter[] = PROJECTS.map((p) => ({ id: p.slug, name: p.name, short: p.short }));
   if (SHOW_TEST_PREP) chapters.push({ id: KANAN.id, name: KANAN.name });
 
   return (
@@ -29,10 +29,10 @@ export default function WorkPage() {
           </p>
           <nav aria-label="On this page" className="md:col-span-5">
             <p className="label">On this page</p>
-            <ol className="mt-2 grid grid-cols-2 gap-x-6 text-[0.9375rem]">
+            <ol className="mt-2 grid gap-x-6 text-[0.9375rem] sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
               {chapters.map((c) => (
                 <li key={c.id}>
-                  <a href={`#${c.id}`} className="link inline-flex min-h-10 items-center">
+                  <a href={`#${c.id}`} className="link inline-flex min-h-11 items-center whitespace-nowrap">
                     {c.name}
                   </a>
                 </li>

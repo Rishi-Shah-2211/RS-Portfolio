@@ -51,11 +51,14 @@ export const TOOLS = [
   },
   {
     group: "Data and machine learning",
-    items: ["PostgreSQL", "Drizzle", "Prisma", "scikit-learn", "XGBoost", "ONNX", "NumPy", "pandas"],
+    items: [
+      "PostgreSQL", "Drizzle", "Prisma", "scikit-learn", "XGBoost",
+      "ONNX and ONNX Runtime Web", "NumPy", "pandas",
+    ],
   },
   {
     group: "Language models",
-    items: ["Groq (Llama 3.3 70B)", "OpenAI SDK", "Copilots grounded in live data", "ONNX Runtime Web"],
+    items: ["Groq (Llama 3.3 70B)", "OpenAI SDK", "Copilots grounded in live PostgreSQL data"],
   },
   {
     group: "Platforms",

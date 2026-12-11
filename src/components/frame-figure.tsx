@@ -64,7 +64,7 @@ export default function FrameFigure({
           </div>
         );
       })}
-      <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_0_1px_rgb(22_18_20/0.12)]" />
+      <div className="frame-edge pointer-events-none absolute inset-0" />
     </div>
   );
 }
