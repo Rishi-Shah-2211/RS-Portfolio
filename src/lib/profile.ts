@@ -35,10 +35,20 @@ export const PUBLICATION = {
   doi: "10.1007/978-3-031-90482-0_2",
 } as const;
 
-export const EDUCATION = {
-  degree: "B.Tech, Computer Science and Engineering (IoT)",
-  school: "GCET, Gujarat",
-} as const;
+type Degree = { degree: string; school: string; status?: string };
+
+/** Most recent first. */
+export const EDUCATION: Degree[] = [
+  {
+    degree: "Master of Business Analytics and Artificial Intelligence (MBAI)",
+    school: "Ontario Tech University, Oshawa",
+    status: "In progress",
+  },
+  {
+    degree: "B.Tech, Computer Science and Engineering (IoT)",
+    school: "GCET, Gujarat",
+  },
+];
 
 export const TOOLS = [
   { group: "Languages", items: ["TypeScript", "Python", "JavaScript", "SQL", "C and C++", "Java"] },

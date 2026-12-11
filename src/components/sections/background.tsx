@@ -49,9 +49,16 @@ export default function Background() {
 
           <div className="reveal border-t border-rule pt-5">
             <dt className="label">Education</dt>
-            <dd className="mt-4">
-              <p className="font-display text-[1.375rem] leading-snug text-ink">{EDUCATION.degree}</p>
-              <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">{EDUCATION.school}</p>
+            <dd className="mt-4 space-y-5">
+              {EDUCATION.map((e) => (
+                <div key={e.degree}>
+                  <p className="font-display text-[1.375rem] leading-snug text-ink">{e.degree}</p>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">
+                    {e.school}
+                    {e.status && <> &middot; {e.status}</>}
+                  </p>
+                </div>
+              ))}
             </dd>
           </div>
         </dl>

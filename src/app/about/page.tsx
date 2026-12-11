@@ -91,8 +91,17 @@ export default function AboutPage() {
       </Row>
 
       <Row label="Education">
-        <h3 className="font-display text-display-3 text-ink">{EDUCATION.degree}</h3>
-        <p className="mt-2 text-[1rem] text-ink-2">{EDUCATION.school}</p>
+        <ul className="space-y-8">
+          {EDUCATION.map((e) => (
+            <li key={e.degree}>
+              <h3 className="font-display text-display-3 text-ink">{e.degree}</h3>
+              <p className="mt-2 text-[1rem] text-ink-2">
+                {e.school}
+                {e.status && <> &middot; {e.status}</>}
+              </p>
+            </li>
+          ))}
+        </ul>
       </Row>
 
       <Row label="Tools">

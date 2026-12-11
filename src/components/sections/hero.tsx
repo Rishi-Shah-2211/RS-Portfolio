@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ExtLink from "@/components/ext-link";
+import HeroArt from "@/components/hero-art";
 import { SITE } from "@/lib/site";
 
 /** Home page opening: who, what, and the four ways onward. */
@@ -7,8 +8,9 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="intro"
-      className="mx-auto max-w-[1240px] px-5 pb-16 pt-14 sm:px-8 md:pb-24 md:pt-24"
+      className="relative mx-auto max-w-[1240px] px-5 pb-16 pt-14 sm:px-8 md:pb-24 md:pt-24"
     >
+      <HeroArt />
       <p className="rise text-[0.9375rem] text-ink-2">
         {SITE.name}, {SITE.role.toLowerCase()} in {SITE.location}
       </p>
