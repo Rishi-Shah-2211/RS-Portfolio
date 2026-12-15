@@ -9,7 +9,6 @@ export const SITE = {
   phoneHref: "tel:+13656885272",
   resume: "/rishi-shah-resume.pdf",
   linkedin: "https://www.linkedin.com/in/rishishah2203",
-  linkedinLabel: "linkedin.com/in/rishishah2203",
   github: "https://github.com/rishi-shah-2211",
   githubLabel: "github.com/rishi-shah-2211",
   intro:

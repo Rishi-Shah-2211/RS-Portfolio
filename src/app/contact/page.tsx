@@ -23,10 +23,8 @@ export default function ContactPage() {
   const rows = [
     { label: "Email", node: <a href={`mailto:${SITE.email}`} className={LINK}>{SITE.email}</a> },
     { label: "Phone", node: <a href={SITE.phoneHref} className={LINK}>{SITE.phone}</a> },
-    {
-      label: "LinkedIn",
-      node: <ExtLink href={SITE.linkedin} className={LINK}><Handle full={SITE.linkedinLabel} /></ExtLink>,
-    },
+    // The link names the network, so the label says what sits behind it instead of repeating it.
+    { label: "Profile", node: <ExtLink href={SITE.linkedin} className={LINK}>LinkedIn</ExtLink> },
     {
       label: "GitHub",
       node: <ExtLink href={SITE.github} className={LINK}><Handle full={SITE.githubLabel} /></ExtLink>,
