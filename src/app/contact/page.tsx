@@ -9,26 +9,13 @@ export const metadata: Metadata = {
 
 const LINK = "link inline-flex min-h-11 items-center";
 
-/** Profile address in full, or just the handle on narrow screens where the full one won't fit on a line. */
-function Handle({ full }: { full: string }) {
-  return (
-    <>
-      <span className="sm:hidden">{full.slice(full.lastIndexOf("/") + 1)}</span>
-      <span className="hidden sm:inline">{full}</span>
-    </>
-  );
-}
-
 export default function ContactPage() {
   const rows = [
     { label: "Email", node: <a href={`mailto:${SITE.email}`} className={LINK}>{SITE.email}</a> },
     { label: "Phone", node: <a href={SITE.phoneHref} className={LINK}>{SITE.phone}</a> },
-    // The link names the network, so the label says what sits behind it instead of repeating it.
+    // These two links name their network, so each label says what sits behind it instead of repeating it.
     { label: "Profile", node: <ExtLink href={SITE.linkedin} className={LINK}>LinkedIn</ExtLink> },
-    {
-      label: "GitHub",
-      node: <ExtLink href={SITE.github} className={LINK}><Handle full={SITE.githubLabel} /></ExtLink>,
-    },
+    { label: "Code", node: <ExtLink href={SITE.github} className={LINK}>GitHub</ExtLink> },
   ];
 
   return (

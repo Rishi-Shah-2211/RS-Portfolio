@@ -10,7 +10,6 @@ export const SITE = {
   resume: "/rishi-shah-resume.pdf",
   linkedin: "https://www.linkedin.com/in/rishishah2203",
   github: "https://github.com/rishi-shah-2211",
-  githubLabel: "github.com/rishi-shah-2211",
   intro:
     "I design, build and ship data-heavy software end to end: schema, server logic, interface and deployment.",
   principle:
