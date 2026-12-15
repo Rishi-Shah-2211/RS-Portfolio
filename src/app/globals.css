@@ -2,8 +2,9 @@
 
 /*
  * Editorial system: paper, ink and one plum accent.
- * Newsreader carries headings and reading text; Libre Franklin carries the
- * interface (navigation, labels, captions, links). Nothing else.
+ * One family: Newsreader carries the headings, the reading text and the
+ * interface (navigation, labels, captions, links). Its optical sizes keep the
+ * small interface text sturdy.
  * Every text colour passes WCAG AA on both paper tones.
  */
 @theme {
@@ -36,7 +37,7 @@
 
 @theme inline {
   --font-display: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-franklin), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
 }
 
 @layer base {
@@ -61,7 +62,7 @@
   html {
     background: var(--color-paper);
     color: var(--color-ink);
-    font-family: var(--font-franklin), "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -144,8 +145,8 @@ html.lenis body {
 
 /* Small interface label: sentence case, never tracked capitals. */
 @utility label {
-  font-family: var(--font-franklin), "Helvetica Neue", Arial, sans-serif;
-  font-size: 0.84375rem;
+  font-family: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  font-size: 0.9375rem;
   line-height: 1.35;
   font-weight: 500;
   color: var(--color-ink-3);

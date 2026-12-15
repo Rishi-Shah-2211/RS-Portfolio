@@ -149,7 +149,7 @@ function StackOrbit({ running, room }: { running: boolean; room: { left: number;
       {STACK.map((s) => (
         <span
           key={s}
-          className="absolute left-1/2 top-1/2 whitespace-nowrap rounded-full border border-accent/20 bg-white/80 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink opacity-0 backdrop-blur-[2px] will-change-transform"
+          className="absolute left-1/2 top-1/2 whitespace-nowrap rounded-full border border-accent/20 bg-white/80 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-ink opacity-0 backdrop-blur-[2px] will-change-transform"
         >
           {s}
         </span>

@@ -19,7 +19,7 @@ export default async function OpengraphImage() {
     publicJpeg("rishi-og.jpg"),
     loadFonts([
       { name: "Newsreader", query: "Newsreader:opsz,wght@72,400", weight: 400 },
-      { name: "Libre Franklin", query: "Libre+Franklin:wght@500", weight: 500 },
+      { name: "Newsreader Text", query: "Newsreader:opsz,wght@16,500", weight: 500 },
     ]),
   ]);
 
@@ -35,7 +35,7 @@ export default async function OpengraphImage() {
             left: 64,
             top: 58,
             display: "flex",
-            fontFamily: "Libre Franklin",
+            fontFamily: "Newsreader Text",
             fontSize: 21,
             color: OG.ink2,
           }}

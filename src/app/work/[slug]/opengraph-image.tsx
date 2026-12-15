@@ -35,7 +35,7 @@ export default async function CaseStudyImage({ params }: { params: Promise<{ slu
     publicJpeg(frame.src),
     loadFonts([
       { name: "Newsreader", query: "Newsreader:opsz,wght@72,400", weight: 400 },
-      { name: "Libre Franklin", query: "Libre+Franklin:wght@500", weight: 500 },
+      { name: "Newsreader Text", query: "Newsreader:opsz,wght@16,500", weight: 500 },
     ]),
   ]);
 
@@ -64,7 +64,7 @@ export default async function CaseStudyImage({ params }: { params: Promise<{ slu
             {SITE.name}
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", fontFamily: "Libre Franklin", fontSize: 20, color: OG.ink3 }}>
+            <div style={{ display: "flex", fontFamily: "Newsreader Text", fontSize: 20, color: OG.ink3 }}>
               Case study
             </div>
             <div
@@ -93,7 +93,7 @@ export default async function CaseStudyImage({ params }: { params: Promise<{ slu
               {p.tagline}
             </div>
           </div>
-          <div style={{ display: "flex", fontFamily: "Libre Franklin", fontSize: 20, color: OG.ink2 }}>
+          <div style={{ display: "flex", fontFamily: "Newsreader Text", fontSize: 20, color: OG.ink2 }}>
             {domainOf(SITE.url)}
           </div>
         </div>

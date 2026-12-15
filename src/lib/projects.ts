@@ -32,6 +32,8 @@ export type Project = {
   outcome: string;
   highlights: string[];
   frames: [Frame, Frame, Frame];
+  /** the screen shown in the home page index when the first frame would look like a neighbour's */
+  cover?: Frame;
   /** further screens shown after the case study */
   more?: Frame[];
 };
@@ -73,44 +75,6 @@ export const PROJECTS: Project[] = [
       { src: "/screens/vantage.jpg", alt: "Vantage home page, headed “Know where you stand. Know where to go.”" },
       { src: "/screens/vantage-2.jpg", alt: "Vantage benchmark panel placing a founder's metrics against cohort percentiles", at: [50, 46], zoom: 1.3 },
       { src: "/screens/vantage-3.jpg", alt: "Vantage instruments: cohort comparison, future simulator, priority pyramid and playbook library" },
-    ],
-  },
-  {
-    slug: "bellwether",
-    name: "Bellwether",
-    tagline: "Three growth models, compared in the browser.",
-    summary:
-      "Predicts a SaaS company's year-over-year growth with three trained models that run client-side through ONNX.",
-    url: "https://bellwether-rs.vercel.app",
-    year: "2026",
-    role: "Engineering and machine learning",
-    stack: [
-      "Python", "scikit-learn", "XGBoost", "ONNX", "skl2onnx",
-      "Next.js 15", "Three.js", "react-three-fiber", "TypeScript",
-    ],
-    story: {
-      what:
-        "Bellwether predicts the year-over-year growth a SaaS company's numbers should produce, using models trained on the operating profiles of 500 companies.",
-      how:
-        "Linear regression, random forest and XGBoost were trained in Python, exported to ONNX and run in the visitor's browser. No server sits between a question and its prediction.",
-      result:
-        "On this dataset linear regression beat both ensembles, and the site says so plainly. Four interactive 3D scenes make each model's behaviour visible.",
-    },
-    problem:
-      "Model-comparison demos usually hide the model behind an API, so the visitor trusts a black box and pays a network round trip for every prediction. The tidy narrative rarely survives contact with the actual numbers.",
-    approach:
-      "Three models were trained in Python on a 500-row SaaS dataset, exported through skl2onnx to ONNX and run client-side. Their behaviour is shown through four interactive react-three-fiber scenes rather than static charts.",
-    outcome:
-      "Predictions run with nothing on a server in the request path. The honest result, linear regression outperforming both ensemble baselines on this dataset, is reported rather than buried under a more impressive-sounding model.",
-    highlights: [
-      "Linear regression beat both ensemble baselines, and the result is reported as it is",
-      "Python to ONNX to in-browser inference, with no API hop",
-      "Four interactive 3D scenes built with react-three-fiber",
-    ],
-    frames: [
-      { src: "/screens/bellwether.jpg", alt: "Bellwether home page, headed “Where you stand, learned from where they sat.”" },
-      { src: "/screens/bellwether-3.jpg", alt: "Bellwether feature cards, including inference in the browser", at: [30, 64], zoom: 1.45 },
-      { src: "/screens/bellwether-3.jpg", alt: "Bellwether card describing the three regression models and what the comparison found", at: [30, 30], zoom: 1.45 },
     ],
   },
   {
@@ -189,6 +153,49 @@ export const PROJECTS: Project[] = [
       { src: "/screens/optivise-2.jpg", alt: "Optivise sign-in, where each shop enters its own tenant", at: [72, 50], zoom: 1.35 },
       { src: "/screens/optivise.jpg", alt: "Optivise analytics: category performance and supplier geography", at: [45, 84], zoom: 1.5 },
     ],
+  },
+  {
+    slug: "bellwether",
+    name: "Bellwether",
+    tagline: "Three growth models, compared in the browser.",
+    summary:
+      "Predicts a SaaS company's year-over-year growth with three trained models that run client-side through ONNX.",
+    url: "https://bellwether-rs.vercel.app",
+    year: "2026",
+    role: "Engineering and machine learning",
+    stack: [
+      "Python", "scikit-learn", "XGBoost", "ONNX", "skl2onnx",
+      "Next.js 15", "Three.js", "react-three-fiber", "TypeScript",
+    ],
+    story: {
+      what:
+        "Bellwether predicts the year-over-year growth a SaaS company's numbers should produce, using models trained on the operating profiles of 500 companies.",
+      how:
+        "Linear regression, random forest and XGBoost were trained in Python, exported to ONNX and run in the visitor's browser. No server sits between a question and its prediction.",
+      result:
+        "On this dataset linear regression beat both ensembles, and the site says so plainly. Four interactive 3D scenes make each model's behaviour visible.",
+    },
+    problem:
+      "Model-comparison demos usually hide the model behind an API, so the visitor trusts a black box and pays a network round trip for every prediction. The tidy narrative rarely survives contact with the actual numbers.",
+    approach:
+      "Three models were trained in Python on a 500-row SaaS dataset, exported through skl2onnx to ONNX and run client-side. Their behaviour is shown through four interactive react-three-fiber scenes rather than static charts.",
+    outcome:
+      "Predictions run with nothing on a server in the request path. The honest result, linear regression outperforming both ensemble baselines on this dataset, is reported rather than buried under a more impressive-sounding model.",
+    highlights: [
+      "Linear regression beat both ensemble baselines, and the result is reported as it is",
+      "Python to ONNX to in-browser inference, with no API hop",
+      "Four interactive 3D scenes built with react-three-fiber",
+    ],
+    frames: [
+      { src: "/screens/bellwether.jpg", alt: "Bellwether home page, headed “Where you stand, learned from where they sat.”" },
+      { src: "/screens/bellwether-3.jpg", alt: "Bellwether feature cards, including inference in the browser", at: [30, 64], zoom: 1.45 },
+      { src: "/screens/bellwether-3.jpg", alt: "Bellwether card describing the three regression models and what the comparison found", at: [30, 30], zoom: 1.45 },
+    ],
+    // its home page shares Vantage's layout, so the index shows its feature cards instead
+    cover: {
+      src: "/screens/bellwether-3.jpg",
+      alt: "Bellwether feature cards: three regression models, the comparison with Vantage, inference in the browser and the 3D charts",
+    },
   },
   {
     slug: "kusum-farm",

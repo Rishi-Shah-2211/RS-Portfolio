@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Libre_Franklin, Newsreader } from "next/font/google";
+import { Newsreader } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/smooth-scroll";
 import Nav from "@/components/nav";
@@ -10,12 +10,6 @@ const newsreader = Newsreader({
   subsets: ["latin"],
   axes: ["opsz"],
   variable: "--font-newsreader",
-  display: "swap",
-});
-
-const franklin = Libre_Franklin({
-  subsets: ["latin"],
-  variable: "--font-franklin",
   display: "swap",
 });
 
@@ -41,7 +35,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${franklin.variable}`}>
+    <html lang="en" className={newsreader.variable}>
       <body>
         <a href="#main" className="skip-link">
           Skip to content

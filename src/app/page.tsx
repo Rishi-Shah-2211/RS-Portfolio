@@ -14,7 +14,7 @@ export default function Home() {
     meta: `${p.year} · ${p.role}`,
     href: `/work/${p.slug}`,
     cta: "Case study",
-    frame: p.frames[0],
+    frame: p.cover ?? p.frames[0],
   }));
 
   if (SHOW_TEST_PREP) {

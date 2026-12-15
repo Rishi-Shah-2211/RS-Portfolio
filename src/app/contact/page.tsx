@@ -31,7 +31,6 @@ export default function ContactPage() {
       label: "GitHub",
       node: <ExtLink href={SITE.github} className={LINK}><Handle full={SITE.githubLabel} /></ExtLink>,
     },
-    { label: "Résumé", node: <ExtLink href={SITE.resume} className={LINK}>Download the PDF</ExtLink> },
   ];
 
   return (
